@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tebrikler! Büyük Ödülü Kazandınız! 🎉</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: #000;
+    overflow: hidden;
+    width: 100vw;
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Comic Sans MS', 'Chalkboard SE', cursive;
+    cursor: none;
+  }
+
+  /* Sahte giriş ekranı */
+  #landing {
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    text-align: center;
+    cursor: pointer;
+    transition: opacity 0.5s;
+  }
+
+  #landing h1 {
+    font-size: clamp(1.8rem, 5vw, 3.5rem);
+    margin-bottom: 10px;
+    animation: bounce 0.6s infinite alternate;
+    text-shadow: 2px 2px 8px rgba(0,0,0,0.3);
+  }
+
+  #landing p {
+    font-size: clamp(1rem, 3vw, 1.5rem);
+    margin-bottom: 30px;
+    opacity: 0.9;
+  }
+
+  #landing .btn {
+    background: #ff6b6b;
+    color: white;
+    border: none;
+    padding: 18px 50px;
+    font-size: clamp(1.1rem, 3vw, 1.6rem);
+    border-radius: 50px;
+    cursor: pointer;
+    font-family: inherit;
+    animation: pulse 1s infinite;
+    box-shadow: 0 8px 30px rgba(255,107,107,0.5);
+  }
+
+  /* Video container */
+  #videoContainer {
+    position: fixed;
+    inset: 0;
+    z-index: 50;
+    background: #000;
+    display: none;
+  }
+
+  #videoContainer video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  /* Sahte kapatma butonu - tıklayınca kaçar */
+  .fake-close {
+    position: fixed;
+    top: 10px;
+    right: 15px;
+    z-index: 200;
+    width: 36px;
+    height: 36px;
+    background: rgba(255,255,255,0.15);
+    border: 2px solid rgba(255,255,255,0.4);
+    border-radius: 50%;
+    color: white;
+    font-size: 20px;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.15s;
+    line-height: 1;
+  }
+
+  /* Confetti */
+  .confetti {
+    position: fixed;
+    z-index: 300;
+    font-size: 2rem;
+    pointer-events: none;
+    animation: fall linear forwards;
+  }
+
+  /* Troll mesajları */
+  .troll-msg {
+    position: fixed;
+    z-index: 250;
+    color: #fff;
+    font-size: clamp(1.2rem, 4vw, 2.5rem);
+    font-weight: bold;
+    text-shadow: 3px 3px 6px rgba(0,0,0,0.8);
+    pointer-events: none;
+    animation: popIn 0.4s ease-out, fadeAway 2s 1s forwards;
+    white-space: nowrap;
+  }
+
+  /* Ekran titreşimi */
+  @keyframes shake {
+    0%, 100% { transform: translate(0); }
+    10% { transform: translate(-8px, 5px); }
+    20% { transform: translate(8px, -5px); }
+    30% { transform: translate(-6px, -4px); }
+    40% { transform: translate(6px, 4px); }
+    50% { transform: translate(-4px, 6px); }
+    60% { transform: translate(4px, -6px); }
+    70% { transform: translate(-8px, 3px); }
+    80% { transform: translate(8px, -3px); }
+    90% { transform: translate(-3px, 8px); }
+  }
+
+  .shaking { animation: shake 0.4s ease-in-out; }
+
+  @keyframes bounce {
+    from { transform: translateY(0); }
+    to { transform: translateY(-15px); }
+  }
+
+  @keyframes pulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.08); }
+  }
+
+  @keyframes popIn {
+    0% { transform: scale(0) rotate(-20deg); opacity: 0; }
+    100% { transform: scale(1) rotate(0deg); opacity: 1; }
+  }
+
+  @keyframes fadeAway {
+    to { opacity: 0; transform: translateY(-40px); }
+  }
+
+  @keyframes fall {
+    to { transform: translateY(110vh) rotate(720deg); opacity: 0; }
+  }
+
+  @keyframes rainbow {
+    0% { color: #ff0000; }
+    16% { color: #ff8800; }
+    33% { color: #ffff00; }
+    50% { color: #00ff00; }
+    66% { color: #0088ff; }
+    83% { color: #8800ff; }
+    100% { color: #ff0000; }
+  }
+
+  .rainbow { animation: rainbow 1s linear infinite; }
+
+  /* Sahte loading bar */
+  #fakeLoading {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 150;
+    background: #111;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    color: white;
+  }
+
+  #fakeLoading p {
+    font-size: clamp(1rem, 3vw, 1.4rem);
+    margin-bottom: 20px;
+  }
+
+  .progress-bar {
+    width: 60%;
+    max-width: 400px;
+    height: 14px;
+    background: #333;
+    border-radius: 10px;
+    overflow: hidden;
+  }
+
+  .progress-fill {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, #ff6b6b, #ffd93d, #6bcb77, #4d96ff);
+    border-radius: 10px;
+    transition: width 0.3s;
+  }
+</style>
+</head>
+<body>
+
+<!-- Sahte giriş ekranı -->
+<div id="landing">
+  <h1>🎉 Tebrikler! 🎉</h1>
+  <p>Özel bir hediye kazandınız!</p>
+  <button class="btn" onclick="startTroll()">🎁 Hediyeni Aç!</button>
+</div>
+
+<!-- Sahte yükleme ekranı -->
+<div id="fakeLoading">
+  <p>🎁 Hediyeniz hazırlanıyor...</p>
+  <div class="progress-bar">
+    <div class="progress-fill" id="progressFill"></div>
+  </div>
+</div>
+
+<!-- Video -->
+<div id="videoContainer">
+  <video id="trollVideo" playsinline loop>
+    <!-- MP4 dosyanızı buraya koyun -->
+    <source src="video.mp4" type="video/mp4">
+  </video>
+</div>
+
+<!-- Sahte kapatma butonu -->
+<div class="fake-close" id="fakeClose" onclick="dodgeClose(this)">✕</div>
+
+<script>
+const messages = [
+  "😂 Trollendin!", "Kaçış yok!", "🤡 Hahaha!", 
+  "Alt+F4 dene bakalım 😏", "Bunu beklemiyordun di mi?",
+  "😈 Mükemmel!", "Kapatamazsın!", "🎵 Dans et!",
+  "Arkadaşına da gönder 😜", "Sonsuza kadar...",
+  "Ctrl+W ? Hayır! 😂", "🔊 Sesi aç!"
+];
+
+const emojis = ["🎉", "🎊", "🤡", "😂", "💀", "🔥", "😈", "🎵", "🎶", "💃"];
+
+let trollActive = false;
+let shakeInterval, msgInterval, confettiInterval;
+
+function startTroll() {
+  const landing = document.getElementById('landing');
+  const fakeLoading = document.getElementById('fakeLoading');
+  const progressFill = document.getElementById('progressFill');
+  
+  landing.style.opacity = '0';
+  setTimeout(() => { landing.style.display = 'none'; }, 500);
+
+  fakeLoading.style.display = 'flex';
+
+  // Sahte loading animasyonu
+  let progress = 0;
+  const loadInterval = setInterval(() => {
+    progress += Math.random() * 15 + 5;
+    if (progress > 100) progress = 100;
+    progressFill.style.width = progress + '%';
+    
+    if (progress >= 100) {
+      clearInterval(loadInterval);
+      setTimeout(() => {
+        fakeLoading.style.display = 'none';
+        unleashChaos();
+      }, 500);
+    }
+  }, 200);
+}
+
+function unleashChaos() {
+  trollActive = true;
+  const container = document.getElementById('videoContainer');
+  const video = document.getElementById('trollVideo');
+  const closeBtn = document.getElementById('fakeClose');
+
+  container.style.display = 'block';
+  closeBtn.style.display = 'flex';
+
+  // Video oynat (ses dahil)
+  video.volume = 1.0;
+  video.muted = false;
+  video.play().catch(() => {
+    // Autoplay engeli varsa önce muted başlat
+    video.muted = true;
+    video.play();
+    setTimeout(() => { video.muted = false; }, 1000);
+  });
+
+  // Tam ekran dene
+  try {
+    const el = document.documentElement;
+    if (el.requestFullscreen) el.requestFullscreen();
+    else if (el.webkitRequestFullscreen) el.webkitRequestFullscreen();
+    else if (el.msRequestFullscreen) el.msRequestFullscreen();
+  } catch(e) {}
+
+  // Titreşim efekti
+  shakeInterval = setInterval(() => {
+    document.body.classList.add('shaking');
+    setTimeout(() => document.body.classList.remove('shaking'), 400);
+  }, 2000);
+
+  // Troll mesajları
+  msgInterval = setInterval(showTrollMessage, 1800);
+
+  // Confetti
+  confettiInterval = setInterval(spawnConfetti, 300);
+
+  // ESC tuşunu engelleme girişimi
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') {
+      e.preventDefault();
+      showTrollMessage("Kaçış yok! 😈");
+    }
+  });
+}
+
+function showTrollMessage(text) {
+  const msg = document.createElement('div');
+  msg.className = 'troll-msg rainbow';
+  msg.textContent = text || messages[Math.floor(Math.random() * messages.length)];
+  msg.style.top = Math.random() * 70 + 10 + '%';
+  msg.style.left = Math.random() * 60 + 10 + '%';
+  document.body.appendChild(msg);
+  setTimeout(() => msg.remove(), 3000);
+}
+
+function spawnConfetti() {
+  for (let i = 0; i < 3; i++) {
+    const c = document.createElement('div');
+    c.className = 'confetti';
+    c.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+    c.style.left = Math.random() * 100 + 'vw';
+    c.style.top = '-50px';
+    c.style.animationDuration = (Math.random() * 2 + 2) + 's';
+    c.style.fontSize = (Math.random() * 1.5 + 1) + 'rem';
+    document.body.appendChild(c);
+    setTimeout(() => c.remove(), 4500);
+  }
+}
+
+// Sahte kapatma butonu - tıklayınca kaçar
+function dodgeClose(el) {
+  const x = Math.random() * (window.innerWidth - 50);
+  const y = Math.random() * (window.innerHeight - 50);
+  el.style.top = y + 'px';
+  el.style.right = 'auto';
+  el.style.left = x + 'px';
+  showTrollMessage("Yakalayamazsın! 😂");
+}
+</script>
+</body>
+</html>
